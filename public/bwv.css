@@ -104,3 +104,22 @@ body:has(.viewer[open]){overflow:hidden}
 .open-application .btn{background:var(--navy);border-color:var(--navy);padding:0 20px}
 .open-application .btn:hover{background:#315f74}
 @media(max-width:600px){.open-application h2.h2{font-size:clamp(32px,9vw,44px);line-height:1.08}}
+@font-face{
+ font-family:'EB Garamond';font-style:normal;font-weight:400 800;font-display:swap;
+ src:url('/fonts/eb-garamond.woff2') format('woff2')
+}
+body :is(h1,h2,h3,h4,h5,h6),body .openings summary,body .manifesto blockquote,body .metric span{
+ font-family:'EB Garamond',Garamond,Georgia,serif!important;
+ letter-spacing:-.02em;
+}
+body .hero h1,body .hero-copy h1,body .mask-title{font-weight:500;line-height:1.02}
+.client-controls:not(:focus-within){
+ position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0;
+}
+.playlist-link{display:block;width:fit-content;color:#315f74;margin:24px auto 0;font-weight:600}
+.playlist-link:hover{text-decoration:underline}
+.video-frame span{background:linear-gradient(transparent,rgba(7,29,55,.95));padding-top:48px}
+@media(max-width:600px){
+ .video-frame span{font-size:13px;line-height:1.2;padding:22px 10px 8px}
+ .video-frame:after{top:39%;width:40px;line-height:40px}
+}

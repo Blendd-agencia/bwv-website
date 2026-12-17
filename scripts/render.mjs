@@ -1,6 +1,10 @@
 import {renderJobs} from '../lib/jobs.mjs'
 import {withExamples} from './review.mjs'
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
+import {copyFileSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs'
+const fontDir='node_modules/@fontsource-variable/eb-garamond'
+mkdirSync('public/fonts',{recursive:true})
+copyFileSync(fontDir+'/files/eb-garamond-latin-wght-normal.woff2','public/fonts/eb-garamond.woff2')
+copyFileSync(fontDir+'/LICENSE','public/fonts/eb-garamond-LICENSE.txt')
 const site=JSON.parse(readFileSync('content/site.json','utf8'))
 const escape=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 function pages(site,review=false){
@@ -53,7 +57,7 @@ const videos=(site.videos||[]).map(v=>{
   if(!/^[a-zA-Z0-9_-]{11}$/.test(v.id))throw Error('Invalid video ID')
   return `<button class="video-frame" data-video="${v.id}" aria-label="Play ${escape(v.title)}"><img loading="lazy" alt="" src="${review&&v.cover?escape(v.cover):'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg'}"><span>${escape(v.title)}</span></button>`
 }).join('\n')
-render('join-us',{jobs:'<section class="section paper"><div class="container openings" id="positions"'+(review?'':' data-factorial')+'>'+openings+'</div></section>',videos:'<div class="video-grid">'+videos+'</div>'})
+render('join-us',{jobs:'<section class="section paper"><div class="container openings" id="positions"'+(review?'':' data-factorial')+'>'+openings+'</div></section>',videos:'<div class="video-grid">'+videos+'</div><a class="playlist-link" href="https://www.youtube.com/playlist?list=PLbJ6PXRQNGvw" target="_blank" rel="noopener">View full playlist on YouTube ↗</a>'})
 }
 pages(site)
 pages(withExamples(site),true)

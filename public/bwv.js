@@ -50,6 +50,7 @@ if(track){
     remaining+=dir*size
     delay=performance.now()+3500
   })
+  bar.classList.add("client-controls")
   const pause=button('Pause','Ⅱ',()=>{paused=!paused;sync()})
   function sync(){
     pause.textContent=paused?'▶':'Ⅱ'
@@ -132,7 +133,7 @@ document.querySelectorAll('[data-album]').forEach(grid=>{
 })
 const videos=document.querySelector('.video-grid')
 if(videos){
-  const cards=[...videos.children]
+  let cards=[...videos.children]
   if(!cards.length){videos.closest('section').hidden=true;return}
   cards.forEach(card=>card.onclick=()=>view([card],0,true))
   const bar=controls(videos,'video',dir=>videos.scrollBy({left:dir*(cards[0].offsetWidth+18),behavior:reduced.matches?'instant':'smooth'}))
@@ -145,6 +146,35 @@ if(videos){
   new ResizeObserver(update).observe(videos)
   videos.onscroll=update
   update()
+  async function refreshVideos(){
+    try{
+      const response=await fetch('/api/videos',{signal:AbortSignal.timeout(9500)})
+      if(!response.ok)return
+      const entries=await response.json()
+      if(!Array.isArray(entries)||entries.some(v=>!v||!/^[-_a-zA-Z0-9]{11}$/.test(v.id)||typeof v.title!=='string'))return
+      if(videos.contains(document.activeElement)||document.querySelector('.viewer[open]'))return
+      if(entries.length===cards.length&&entries.every((v,i)=>cards[i].dataset.video===v.id&&cards[i].textContent===v.title))return
+      if(!entries.length){videos.closest('section').hidden=true;return}
+      cards=entries.map(({id,title})=>{
+        const card=button('Play '+title,'',()=>view([card],0,true))
+        card.className='video-frame'
+        card.dataset.video=id
+        const img=new Image()
+        img.alt=''
+        img.loading='lazy'
+        img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'
+        const caption=document.createElement('span')
+        caption.textContent=title
+        card.append(img,caption)
+        return card
+      })
+      videos.replaceChildren(...cards)
+      update()
+    }catch{
+      // Keep the last published selection if YouTube is unavailable.
+    }
+  }
+  refreshVideos()
 }
 })()
 

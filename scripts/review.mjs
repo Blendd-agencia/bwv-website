@@ -30,7 +30,5 @@ export function withExamples(source){
     const title=event+' (Fictional album)'
     data.albums.push({name:title,title,photos,published:true,featured:false})
   }
-  data.videos??=[]
-  data.videos.push({id:'p1MZodX89hs',title:'Team Stories (Sample video)',cover:team(1)})
   return data
 }
