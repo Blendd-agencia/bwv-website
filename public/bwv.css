@@ -98,3 +98,9 @@ body:has(.viewer[open]){overflow:hidden}
  .openings summary small{display:block;margin:8px 0 0}
  .viewer footer span{font-size:13px}
 }
+
+.open-application{max-width:850px}
+.open-application .lead{max-width:580px;margin:24px 0 32px}
+.open-application .btn{background:var(--navy);border-color:var(--navy);padding:0 20px}
+.open-application .btn:hover{background:#315f74}
+@media(max-width:600px){.open-application h2.h2{font-size:clamp(32px,9vw,44px);line-height:1.08}}

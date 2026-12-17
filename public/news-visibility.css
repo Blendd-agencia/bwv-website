@@ -1,1 +1,1 @@
-/* News enabled */
+#news, a[href^="/news-reports"]{display:none!important}

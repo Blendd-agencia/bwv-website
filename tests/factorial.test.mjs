@@ -31,3 +31,10 @@ test('Unverified forms and unavailable pages fail safely',async()=>{
   assert.equal(entry.url,undefined)
   assert.equal(entry.listing,origin+'/job_posting/a')
 })
+
+test('Only show open applications when there are no jobs',()=>{
+  const link='href="https://bwv.factorialhr.pt/apply"'
+  assert.ok(renderJobs([]).includes(link))
+  const job={title:'Test',url:origin+'/apply/example'}
+  for(const jobs of [[job],[job,job]])assert.ok(!renderJobs(jobs).includes(link))
+})

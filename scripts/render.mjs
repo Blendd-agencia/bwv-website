@@ -21,6 +21,10 @@ function render(file,blocks={}){
       .replaceAll('href="/"','href="/review/homepage.html"')
       .replace(/href="\/(about-us|services|join-us|media|find-us|cookie-policy|privacy-policy|terms-and-conditions)(?=["#])/g,'href="/review/$1.html')
   }
+  if(review && file==='join-us'){
+    const preview=html.replace(openings,()=>renderJobs([]))
+    writeFileSync(folder+'/no-openings.html',preview)
+  }
   writeFileSync(folder+'/'+file+'.html',html)
 }
 if(review)for(const page of ['homepage','about-us','services','find-us','terms-and-conditions','privacy-policy','cookie-policy'])render(page)
