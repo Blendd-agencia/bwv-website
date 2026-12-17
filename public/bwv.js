@@ -147,3 +147,24 @@ if(videos){
   update()
 }
 })()
+
+;(async function loadVacancies(){
+  const section=document.querySelector('#positions[data-factorial]')
+  if(!section)return
+  section.setAttribute('aria-busy','true')
+  try{
+    const response=await fetch('/api/openings',{signal:AbortSignal.timeout(12000)})
+    if(!response.ok)return
+    const {html}=await response.json()
+    if(!html||section.contains(document.activeElement))return
+    const videos=document.getElementById('videos')
+    const before=videos?.getBoundingClientRect().top
+    const below=section.getBoundingClientRect().bottom<0
+    section.innerHTML=html
+    if(videos&&below){
+      window.scrollBy({top:videos.getBoundingClientRect().top-before,behavior:'instant'})
+    }
+  }catch{
+    // Keep the link to the public listings if live data cannot be verified.
+  }finally{section.removeAttribute('aria-busy')}
+})()

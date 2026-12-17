@@ -1,3 +1,4 @@
+import {renderJobs} from '../lib/jobs.mjs'
 import {withExamples} from './review.mjs'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 const site=JSON.parse(readFileSync('content/site.json','utf8'))
@@ -43,22 +44,12 @@ const archive=others.length?`<section class="section"><div class="container" id=
 <div class="albums">${others.map(a=>`<article>${gallery(a,true)}<p>${escape(a.description)}</p></article>`).join('')}</div></div></section>`:''
 render('media',{albums:highlights+archive+(!featured.length?'<p class="container">'+instagram+'</p>':'')})
 
-function position(job){
-  const meta=[['Location',job.location],['Contract',job.contract],['Schedule',job.schedule],['Salary range',job.salary]]
-  const info=[['Main Responsibilities',job.responsibilities],['Profile We Are Looking For',job.profile],['What We Offer',job.offer]]
-  const apply=job.url&&/^https:\/\//.test(job.url)?`<a class="btn" href="${escape(job.url)}">Apply through Factorial ↗</a>`:''
-  return `<div class="job-shell"><aside class="job-meta"><div class="eyebrow rule-label">Open Position</div>
-<h2 class="serif">${escape(job.title)}</h2><dl>${meta.filter(([,v])=>v).map(([k,v])=>'<dt>'+k+'</dt><dd>'+escape(v)+'</dd>').join('')}</dl></aside>
-<div class="job-content">${info.filter(([,v])=>v?.length).map(([k,v])=>'<h2>'+k+'</h2><ul>'+v.map(s=>'<li>'+escape(s)+'</li>').join('')+'</ul>').join('')}${apply}</div></div>`
-}
-const jobs=site.jobs||[]
-const openings=jobs.length===0?'<h2 class="serif h2">There are no open positions at the moment.</h2>':
-  jobs.length===1?position(jobs[0]):'<h2 class="serif h2">Open positions</h2>'+jobs.map(j=>`<details name="jobs"><summary>${escape(j.title)} <small>${escape([j.location,j.schedule].filter(Boolean).join(' · '))}</small></summary>${position(j)}</details>`).join('')
+const openings=review?renderJobs(site.jobs||[]):'<a class="btn" href="https://bwv.factorialhr.pt/#jobs">View open positions on Factorial ↗</a>'
 const videos=(site.videos||[]).map(v=>{
   if(!/^[a-zA-Z0-9_-]{11}$/.test(v.id))throw Error('Invalid video ID')
   return `<button class="video-frame" data-video="${v.id}" aria-label="Play ${escape(v.title)}"><img loading="lazy" alt="" src="${review&&v.cover?escape(v.cover):'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg'}"><span>${escape(v.title)}</span></button>`
 }).join('\n')
-render('join-us',{jobs:'<section class="section paper"><div class="container openings" id="positions">'+openings+'</div></section>',videos:'<div class="video-grid">'+videos+'</div>'})
+render('join-us',{jobs:'<section class="section paper"><div class="container openings" id="positions"'+(review?'':' data-factorial')+'>'+openings+'</div></section>',videos:'<div class="video-grid">'+videos+'</div>'})
 }
 pages(site)
 pages(withExamples(site),true)

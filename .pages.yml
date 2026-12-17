@@ -27,7 +27,7 @@ content:
           - {name: id, label: YouTube video ID, type: string, required: true}
           - {name: title, label: Video title, type: string, required: true}
       - name: jobs
-        label: Open positions
+        label: English versions of Factorial vacancies
         type: object
         list: true
         fields:
@@ -37,6 +37,7 @@ content:
           - {name: schedule, type: string}
           - {name: salary, type: string}
           - {name: url, label: Application URL (HTTPS), type: string}
+          - {name: fingerprint, type: string, hidden: true}
           - {name: responsibilities, type: string, list: true}
           - {name: profile, type: string, list: true}
           - {name: offer, type: string, list: true}
