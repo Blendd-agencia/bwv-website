@@ -87,3 +87,14 @@ body:has(.viewer[open]){overflow:hidden}
  .side-story img,.feature-story .story-media{height:auto;aspect-ratio:16/9;min-height:0}
  .about-images{gap:14px}
 }
+#clients,#positions,#videos,#albums,#news{scroll-margin-top:110px}
+.openings summary small{margin-left:1rem}
+.openings details[open] summary{color:#315f74}
+.albums .album-cover{margin-top:0}
+.albums{margin-top:42px}
+.albums .album-cover button span{font-size:clamp(15px,1.3vw,20px);line-height:1.35}
+@media(max-width:760px){
+ .openings summary{font-size:22px;line-height:1.35}
+ .openings summary small{display:block;margin:8px 0 0}
+ .viewer footer span{font-size:13px}
+}
