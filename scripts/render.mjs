@@ -1,3 +1,4 @@
+import {siteText} from '../lib/site-text.mjs'
 import {renderJobs} from '../lib/jobs.mjs'
 import {withExamples} from './review.mjs'
 import {copyFileSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs'
@@ -6,7 +7,7 @@ mkdirSync('public/fonts',{recursive:true})
 copyFileSync(fontDir+'/files/eb-garamond-latin-wght-normal.woff2','public/fonts/eb-garamond.woff2')
 copyFileSync(fontDir+'/LICENSE','public/fonts/eb-garamond-LICENSE.txt')
 const site=JSON.parse(readFileSync('content/site.json','utf8'))
-const escape=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const escape=value=>siteText(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 function pages(site,review=false){
 const folder=review?'public/review':'public'
 mkdirSync(folder,{recursive:true})
