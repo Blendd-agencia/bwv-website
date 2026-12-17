@@ -1,0 +1,42 @@
+media:
+  input: public/media
+  output: /media
+content:
+  - name: site
+    label: BWV
+    type: file
+    path: content/site.json
+    fields:
+      - {name: news, label: Show News & Reports, type: boolean, default: true}
+      - name: albums
+        label: Event albums
+        type: object
+        list: true
+        fields:
+          - {name: name, label: Event, type: string, required: true}
+          - {name: title, label: Heading, type: string, required: true}
+          - {name: description, label: Description, type: text}
+          - {name: published, label: Published, type: boolean, default: false}
+          - {name: featured, label: Highlight (first two selected), type: boolean, default: false}
+          - {name: photos, label: Photos (first is cover), type: image, list: true, required: true}
+      - name: videos
+        label: Life at BWV
+        type: object
+        list: true
+        fields:
+          - {name: id, label: YouTube video ID, type: string, required: true}
+          - {name: title, label: Video title, type: string, required: true}
+      - name: jobs
+        label: Open positions
+        type: object
+        list: true
+        fields:
+          - {name: title, label: Position, type: string, required: true}
+          - {name: location, type: string}
+          - {name: contract, type: string}
+          - {name: schedule, type: string}
+          - {name: salary, type: string}
+          - {name: url, label: Application URL (HTTPS), type: string}
+          - {name: responsibilities, type: string, list: true}
+          - {name: profile, type: string, list: true}
+          - {name: offer, type: string, list: true}

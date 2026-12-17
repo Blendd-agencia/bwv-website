@@ -222,7 +222,7 @@ button{font:inherit}
 .role-intro .eyebrow.line.centered:before,.role-intro .eyebrow.line.centered:after{content:"";display:block;width:60px;height:1px;background:currentColor;opacity:.75;flex:0 0 60px}
 @media(max-width:900px){.brand{width:205px;height:48px}.site-header.is-fixed .brand{width:185px;height:44px}}
 </style>
-<link rel="icon" type="image/png" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3EtJb11RwjFQR3KZgzMKLKWXBLs/bda6b8d0-82df-4c7e-8eed-b092fe06c664.png"></head>
+<link rel="icon" type="image/png" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3EtJb11RwjFQR3KZgzMKLKWXBLs/bda6b8d0-82df-4c7e-8eed-b092fe06c664.png"><link rel="stylesheet" href="/bwv.css"><script defer src="/bwv.js"></script></head>
 <body>
 
 <section class="hero" id="home">
@@ -369,7 +369,7 @@ button{font:inherit}
   <div class="container">
     <div class="section-intro">
       <div><div class="eyebrow line">NEWS & REPORTS</div><h2>Latest news, insights &<br>updates</h2></div>
-      <div><p>Stay up to date with the latest tax updates, industry insights and company news to help you make better business decisions.</p><a class="btn news-action" href="#">View All <span class="arrow">↗</span></a></div>
+      <div><p>Stay up to date with the latest tax updates, industry insights and company news to help you make better business decisions.</p><a class="btn news-action" href="/news-reports">View All <span class="arrow">↗</span></a></div>
     </div>
 
     <div class="news-grid">
@@ -421,11 +421,6 @@ function progressTo(e){const r=heroProgress.getBoundingClientRect();hOffset=hero
 heroProgress.addEventListener('pointerdown',e=>{heroProgress.setPointerCapture(e.pointerId);progressTo(e)});
 heroProgress.addEventListener('pointermove',e=>{if(heroProgress.hasPointerCapture(e.pointerId))progressTo(e)});
 addEventListener('resize',heroRender);heroRender();
-
-const logoTrack=document.getElementById('logoTrack');
-let logoX=0,logoLast=performance.now();const logoSpeed=24;
-function logoLoop(now){const dt=Math.min(50,now-logoLast);logoLast=now;const half=logoTrack.scrollWidth/2;logoX-=logoSpeed*(dt/1000);if(half&&-logoX>=half)logoX+=half;logoTrack.style.transform='translate3d('+logoX+'px,0,0)';requestAnimationFrame(logoLoop)}
-requestAnimationFrame(logoLoop);
 
 const benefits=document.querySelector('.benefits-stage'),panel1=document.getElementById('benefitClient'),panel2=document.getElementById('benefitSociety');
 function benefitScroll(){

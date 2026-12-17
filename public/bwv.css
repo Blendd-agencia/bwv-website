@@ -1,0 +1,89 @@
+@import url('/news-visibility.css');
+/* Keep the original SVG artwork. The visible mark fills the central 44% of its canvas. */
+body :is(.header,.site-header),body :is(.header,.site-header).is-fixed{
+ position:fixed;inset:0 0 auto;z-index:1100;transform:none;width:100%;height:112px;
+ padding:0 max(4vw,(100% - 1278px)/2);color:white;transition:height .32s,background .32s,box-shadow .32s;
+}
+body :is(.header,.site-header).is-fixed{height:80px;background:rgba(7,29,55,.97)}
+body :is(.header,.site-header) .brand{width:clamp(155px,14vw,212px);height:60px;display:flex;align-items:center;overflow:hidden;transition:width .32s}
+body :is(.header,.site-header).is-fixed .brand{width:clamp(143px,12.5vw,188px);height:56px}
+body .brand img{flex:none;width:115%;max-width:none;height:auto;margin-left:-7.5%}
+.editorial-hero .container{padding-top:112px}
+body .nav{gap:clamp(14px,1.9vw,31px)}
+body .nav .talk{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.menu-toggle{display:none}
+.nav-item:focus-within .dropdown{opacity:1;visibility:visible;transform:none}
+@media(max-width:1150px){
+ body :is(.header,.site-header),body :is(.header,.site-header).is-fixed{padding:0 4vw;height:88px}
+ body :is(.header,.site-header).is-fixed{height:68px}
+ .editorial-hero .container{padding-top:88px}
+ body :is(.header,.site-header) .brand{width:clamp(116px,36vw,180px)}
+ body :is(.header,.site-header).is-fixed .brand{width:clamp(108px,33vw,162px)}
+ body .nav>*:not(.talk){display:none}
+ body .nav .talk{margin:0;width:auto;height:42px;padding:0 13px;font-size:13px;gap:8px}
+ body .nav{gap:0}
+ .menu-toggle{display:grid;place-items:center;width:44px;height:44px;margin-left:6px;border:0;color:white;background:none;cursor:pointer;font:25px Arial}
+ body .menu-open{background:#071d37}
+ body .menu-open .nav{position:absolute;inset:100% 0 auto;display:grid;padding:12px 5% 28px;background:#071d37;max-height:calc(100dvh - 90px);overflow:auto}
+ body .menu-open .nav .nav-link,body .menu-open .nav .nav-item{display:block;width:100%;font-size:17px;height:auto;line-height:1.45;padding:11px 0}
+ body .menu-open .nav .nav-item{padding:0}
+ body .menu-open .nav .talk{padding-left:12px;margin-top:8px}
+ body .menu-open .dropdown,body .menu-open :is(.chevron,.chev){display:none}
+}
+@media(max-width:360px){body .nav .talk .arrow{display:none}}
+.mask-section,.mask-sticky{height:auto;min-height:0;position:relative}
+.mask-sticky{padding:clamp(66px,9vw,155px) 0}
+.mask-inner{width:min(1278px,90%)}
+.mask-inner .mask-title{font-size:min(10.3vw,145px);line-height:1.02}
+.mask-section,.job-shell{scroll-margin-top:94px}
+.trust-title{margin-bottom:24px}
+.logo-window{touch-action:pan-y pinch-zoom;cursor:grab}
+.logo-window:active{cursor:grabbing}
+.client-logo img{opacity:.9;transition:filter .25s,opacity .25s}
+.client-logo:hover img{filter:none;opacity:1}
+.bwv-controls{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px}
+.bwv-controls[hidden]{display:none}
+.bwv-controls button,.viewer button{display:grid;place-items:center;cursor:pointer;border:1px solid #aebfc8;border-radius:50%;width:44px;height:44px;background:white;color:#071d37;font:20px Arial}
+.bwv-controls button:hover,.viewer button:hover{background:#071d37;color:white}
+.bwv-controls button:disabled{opacity:.35;cursor:default}
+.openings details{border-bottom:1px solid var(--line);padding:24px 0}
+.openings summary{cursor:pointer;font:26px 'Roboto Serif',Georgia,serif}
+.openings small{display:inline-block;font:16px 'DM Sans',Arial,sans-serif;color:#40576b}
+.openings details .job-shell,.job-content .btn{margin-top:36px}
+.job-meta{top:104px}
+.job-meta h2{font-size:clamp(30px,3vw,40px);line-height:1.08;margin:24px 0;overflow-wrap:anywhere}
+.video-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:60px;scrollbar-width:none}
+.video-grid .video-frame{scroll-snap-align:start;flex:0 0 calc(50% - 9px);display:block;position:relative;padding:0;border:0;cursor:pointer;color:white;background:#071d37;min-width:0}
+.video-frame:focus-visible,.event-grid button:focus-visible{outline:3px solid #73bfd2;outline-offset:-4px}
+.video-frame img{position:absolute;inset:0}
+.video-frame:after{content:'▶';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#071d37e6;color:white;width:52px;line-height:52px}
+.event-grid button{display:block;position:relative;border:0;padding:0;width:100%;height:100%;cursor:zoom-in;background:var(--navy)}
+.event-grid button span,.video-frame span{position:absolute;inset:auto 0 0;text-align:left;padding:36px 16px 14px;background:linear-gradient(transparent,#071d37ed);color:white;font-size:14px}
+.albums,.event-grid.auto-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.event-grid.album-cover{display:block}
+.album-cover figure{aspect-ratio:4/3}
+.viewer{background:#071d37;border:0;color:white;padding:0;width:min(95vw,1280px);max-width:100%;overflow:hidden}
+.viewer::backdrop{background:#021124ed}
+.viewer img{object-fit:contain;height:76dvh}
+.viewer iframe{border:0;width:100%;display:block;aspect-ratio:16/9;max-height:76dvh}
+.viewer footer{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px}
+.viewer button{flex:none}
+.viewer .close-view{margin-left:auto}
+body:has(.viewer[open]){overflow:hidden}
+@media(max-width:760px){
+ .video-grid .video-frame{flex-basis:100%}
+ .albums,.event-grid.auto-grid{grid-template-columns:1fr}
+ .job-meta{padding:24px}
+ .openings .job-shell{gap:32px}
+ .hero-copy h1.serif{font-size:min(11vw,48px)}
+}
+@media(prefers-reduced-motion:reduce){body :is(.header,.site-header),body :is(.header,.site-header) .brand{transition:none}}
+.about-images{grid-template-columns:minmax(0,236fr) minmax(0,346fr)}
+.news-grid>*,.side-story>*,.story-body{min-width:0}
+.side-story{height:auto;grid-template-columns:40% minmax(0,1fr)}
+.side-story img{width:100%;height:100%;min-height:255px}
+@media(max-width:620px){
+ .side-story{display:block}
+ .side-story img,.feature-story .story-media{height:auto;aspect-ratio:16/9;min-height:0}
+ .about-images{gap:14px}
+}

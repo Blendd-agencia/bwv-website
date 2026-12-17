@@ -1,0 +1,79 @@
+{
+  "news": true,
+  "albums": [
+    {
+      "name": "Team building",
+      "title": "Together outside the office.",
+      "description": "",
+      "featured": true,
+      "published": true,
+      "photos": [
+        "/media/teambuilding-01.jpg",
+        "/media/teambuilding-02.jpg",
+        "/media/teambuilding-03.jpg",
+        "/media/teambuilding-04.jpg",
+        "/media/teambuilding-05.jpg"
+      ]
+    },
+    {
+      "name": "Christmas",
+      "title": "Christmas at BWV.",
+      "description": "A selection from BWV’s Christmas event.",
+      "featured": true,
+      "published": true,
+      "photos": [
+        "/media/christmas-01.jpg",
+        "/media/christmas-02.jpg",
+        "/media/christmas-03.jpg",
+        "/media/christmas-04.jpg",
+        "/media/christmas-05.jpg",
+        "/media/christmas-06.jpg"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Accounting Assistant",
+      "location": "Lisbon, Portugal",
+      "contract": "Permanent contract",
+      "schedule": "Full-time",
+      "salary": "€14,000 – €18,000",
+      "url": "",
+      "responsibilities": [
+        "Support the Certified Accountant in daily accounting management",
+        "Organise, classify and record accounting documents",
+        "Perform bank reconciliations and support supplier account management",
+        "Monitor fixed assets, accruals and deferrals",
+        "Prepare billing processes and provide tax support, including withholding taxes, SAF-T, CIT, VAT and other related obligations",
+        "Communicate with clients and suppliers by phone and email"
+      ],
+      "profile": [
+        "Degree in Accounting, Management or a similar field",
+        "Knowledge of Primavera software",
+        "Good Excel skills",
+        "Fluency in Portuguese (C1/C2); English is valued",
+        "Minimum of 2 years’ experience in similar roles",
+        "Organised, responsible and team-oriented profile"
+      ],
+      "offer": [
+        "Attractive salary package, including meal allowance, transport allowance and health insurance",
+        "Permanent contract after the initial period, when applicable",
+        "Allianz Health Insurance, including outpatient care, hospitalisation and dental plan",
+        "Flexible working hours, with the possibility of occasional remote work",
+        "International, collaborative and multidisciplinary work environment",
+        "Continuous training to support your technical and professional growth",
+        "Modern and well-located office in central Lisbon, with excellent public transport access"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "id": "p1MZodX89hs",
+      "title": "BWV employee testimonial"
+    },
+    {
+      "id": "4yY5IIpEqTk",
+      "title": "BWV Christmas Party 2025"
+    }
+  ]
+}

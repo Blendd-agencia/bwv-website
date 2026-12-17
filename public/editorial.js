@@ -18,18 +18,6 @@ if(culture){
   addEventListener('scroll',renderCulture,{passive:true});addEventListener('resize',renderCulture);renderCulture();
 }
 
-const mask=document.querySelector('.mask-section');
-if(mask){
-  const title=mask.querySelector('.mask-title');
-  const renderMask=()=>{
-    const r=mask.getBoundingClientRect();
-    const max=Math.max(1,mask.offsetHeight-innerHeight);
-    const p=clamp(-r.top/max,0,1);
-    title.style.backgroundPosition='50% '+(20+p*60)+'%';
-  };
-  addEventListener('scroll',renderMask,{passive:true});addEventListener('resize',renderMask);renderMask();
-}
-
 const approach=document.querySelector('.approach-scroll');
 if(approach){
   const fill=approach.querySelector('.approach-fill');
