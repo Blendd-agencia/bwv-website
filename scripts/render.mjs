@@ -62,4 +62,4 @@ render('join-us',{jobs:'<section class="section paper"><div class="container ope
 }
 pages(site)
 pages(withExamples(site),true)
-writeFileSync('public/news-visibility.css',site.news?'/* News enabled */\n':'#news, a[href^="/news-reports"]{display:none!important}\n')
+writeFileSync('public/news-visibility.css',(site.news||(process.env.BWV_SUPABASE_URL&&process.env.BWV_SUPABASE_PUBLISHABLE_KEY))?'/* News enabled */\n':'#news, a[href^="/news-reports"]{display:none!important}\n')

@@ -1,0 +1,228 @@
+{
+  "clients": [
+    {
+      "title": "RACC",
+      "image": "/clients/racc.svg",
+      "published": true
+    },
+    {
+      "title": "Cariuma",
+      "image": "/clients/cariuma.jpg",
+      "published": true
+    },
+    {
+      "title": "VIZ",
+      "image": "/clients/viz.svg",
+      "published": true
+    },
+    {
+      "title": "Upwork",
+      "image": "/clients/upwork.webp",
+      "published": true
+    },
+    {
+      "title": "Arcserve",
+      "image": "/clients/arcserve.svg",
+      "published": true
+    },
+    {
+      "title": "Les Îles Paul Ricard",
+      "image": "/clients/iles-paul-ricard.jpg",
+      "published": true
+    },
+    {
+      "title": "SingleStore",
+      "image": "/clients/singlestore.png",
+      "published": true
+    },
+    {
+      "title": "Salsify",
+      "image": "/clients/salsify.jpeg",
+      "published": true
+    },
+    {
+      "title": "Polytan",
+      "image": "/clients/polytan.svg",
+      "published": true
+    },
+    {
+      "title": "Netlify",
+      "image": "/clients/netlify.png",
+      "published": true
+    },
+    {
+      "title": "Lectra",
+      "image": "/clients/lectra.svg",
+      "published": true
+    },
+    {
+      "title": "Forescout",
+      "image": "/clients/forescout.jpg",
+      "published": true
+    },
+    {
+      "title": "Leonardo Hotels",
+      "image": "/clients/leonardo-hotels.png",
+      "published": true
+    },
+    {
+      "title": "ClassPass",
+      "image": "/clients/classpass.svg",
+      "published": true
+    },
+    {
+      "title": "Champalimaud Foundation",
+      "image": "/clients/champalimaud.png",
+      "published": true
+    },
+    {
+      "title": "1WorldSync",
+      "image": "/clients/1worldsync.webp",
+      "published": true
+    },
+    {
+      "title": "Apax",
+      "image": "/clients/apax.png",
+      "published": true
+    },
+    {
+      "title": "Labelys Group",
+      "image": "/clients/labelys.png",
+      "published": true
+    },
+    {
+      "title": "Causeway",
+      "image": "/clients/causeway.svg",
+      "published": true
+    },
+    {
+      "title": "Autodesk",
+      "image": "/clients/autodesk.webp",
+      "published": true
+    },
+    {
+      "title": "DocMorris",
+      "image": "/clients/docmorris.png",
+      "published": true
+    },
+    {
+      "title": "PagerDuty",
+      "image": "/clients/pagerduty.png",
+      "published": true
+    },
+    {
+      "title": "Xiaomi",
+      "image": "/clients/xiaomi.png",
+      "published": true
+    },
+    {
+      "title": "Athena Advisers",
+      "image": "/clients/athena.png",
+      "published": true
+    },
+    {
+      "title": "PSI Animal",
+      "image": "/clients/psianimal.png",
+      "published": true
+    },
+    {
+      "title": "SMEG",
+      "image": "/clients/smeg.png",
+      "published": true
+    },
+    {
+      "title": "Roadis",
+      "image": "/clients/roadis.png",
+      "published": true
+    },
+    {
+      "title": "Magnelusa",
+      "image": "/clients/magnelusa.png",
+      "published": true
+    },
+    {
+      "title": "Young Presidents' Organization",
+      "image": "/clients/ypo.png",
+      "published": true
+    }
+  ],
+  "highlights": [
+    {
+      "title": "Lorem ipsum...",
+      "image": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EtJb11RwjFQR3KZgzMKLKWXBLs/e2411a70-f3fb-4a4b-85de-9cbc7c9532a3.png",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit...",
+      "url": "",
+      "published": true
+    },
+    {
+      "title": "Lorem ipsum",
+      "image": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EtJb11RwjFQR3KZgzMKLKWXBLs/e2411a70-f3fb-4a4b-85de-9cbc7c9532a3.png",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit...",
+      "url": "",
+      "published": true
+    },
+    {
+      "title": "Lorem ipsum",
+      "image": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EtJb11RwjFQR3KZgzMKLKWXBLs/e2411a70-f3fb-4a4b-85de-9cbc7c9532a3.png",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit...",
+      "url": "",
+      "published": true
+    }
+  ],
+  "testimonials": [
+    {
+      "title": "Nome Completo",
+      "role": "CARGO, EMPRESA",
+      "image": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EtJb11RwjFQR3KZgzMKLKWXBLs/f9467252-b259-44fc-b60d-558a3fcb1c73.png",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis quis velit ligula. Sed quis aliquet tortor. Aliquam luctus eleifend lacus, sit amet feugiat ex. Mauris a turpis et nisi rhoncus fringilla ac ullamcorper lorem. Vestibulum ullamcorper ut erat vel feugiat. Sed et mi sit amet arcu finibus fermentum donec.",
+      "published": true
+    },
+    {
+      "title": "Nome Completo",
+      "role": "CARGO, EMPRESA",
+      "image": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EtJb11RwjFQR3KZgzMKLKWXBLs/f7989ecb-2eda-421b-99d8-11a87853bb53.png",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis quis velit ligula. Sed quis aliquet tortor. Aliquam luctus eleifend lacus, sit amet feugiat ex. Mauris a turpis et nisi rhoncus fringilla ac ullamcorper lorem. Vestibulum ullamcorper ut erat vel feugiat. Sed et mi sit amet arcu finibus fermentum donec.",
+      "published": true
+    },
+    {
+      "title": "Nome Completo",
+      "role": "CARGO, EMPRESA",
+      "image": "https://d2ol7oe51mr4n9.cloudfront.net/user_3EtJb11RwjFQR3KZgzMKLKWXBLs/0fa6ce99-f6a2-4095-b555-86cf1565f067.png",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis quis velit ligula. Sed quis aliquet tortor. Aliquam luctus eleifend lacus, sit amet feugiat ex. Mauris a turpis et nisi rhoncus fringilla ac ullamcorper lorem. Vestibulum ullamcorper ut erat vel feugiat. Sed et mi sit amet arcu finibus fermentum donec.",
+      "published": true
+    }
+  ],
+  "albums": [
+    {
+      "name": "Team building",
+      "title": "Together outside the office.",
+      "featured": true,
+      "published": true,
+      "photos": [
+        "/media/teambuilding-01.jpg",
+        "/media/teambuilding-02.jpg",
+        "/media/teambuilding-03.jpg",
+        "/media/teambuilding-04.jpg",
+        "/media/teambuilding-05.jpg"
+      ],
+      "text": ""
+    },
+    {
+      "name": "Christmas",
+      "title": "Christmas at BWV.",
+      "featured": true,
+      "published": true,
+      "photos": [
+        "/media/christmas-01.jpg",
+        "/media/christmas-02.jpg",
+        "/media/christmas-03.jpg",
+        "/media/christmas-04.jpg",
+        "/media/christmas-05.jpg",
+        "/media/christmas-06.jpg"
+      ],
+      "text": "A selection from BWV’s Christmas event."
+    }
+  ],
+  "news": false,
+  "posts": []
+}

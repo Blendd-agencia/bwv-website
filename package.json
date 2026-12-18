@@ -11,7 +11,9 @@
     "@fontsource-variable/eb-garamond": "5.3.1",
     "next": "latest",
     "node-html-parser": "7.0.1",
+    "qrcode": "1.5.4",
     "react": "latest",
-    "react-dom": "latest"
+    "react-dom": "latest",
+    "sharp": "0.35.6"
   }
 }

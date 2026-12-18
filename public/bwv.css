@@ -123,3 +123,11 @@ body .hero h1,body .hero-copy h1,body .mask-title{font-weight:500;line-height:1.
  .video-frame span{font-size:13px;line-height:1.2;padding:22px 10px 8px}
  .video-frame:after{top:39%;width:40px;line-height:40px}
 }
+.bwv-archive{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:36px}
+.bwv-archive img,.bwv-post img{width:100%;height:auto;max-height:520px;object-fit:cover;margin-bottom:24px}
+.bwv-archive img{aspect-ratio:16/10}
+.bwv-archive h3{margin:12px 0;font-size:34px;line-height:1.12}
+#news .news-grid{display:block}
+#news .bwv-archive{padding:0;width:100%}
+.bwv-post{max-width:780px;overflow-wrap:anywhere}
+.bwv-post p{line-height:1.75}
