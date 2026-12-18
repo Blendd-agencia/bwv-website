@@ -39,7 +39,7 @@ function login(renew=false){
   else app.innerHTML='<main class="login"><div class="stack">'+brand+'<div class="panel">'+(document.body.dataset.configured==='true'?form:'<h2>Gestão do site</h2><p>Acesso reservado. A ativação da equipa editorial está pendente.</p>')+'</div></div></main>'
   const el=$('#access')
   if(!el)return
-  let factor
+  let factor,setup=false
   el.onsubmit=async e=>{
     e.preventDefault()
     const submit=$('button',el)
@@ -47,7 +47,14 @@ function login(renew=false){
     try{
       const values=Object.fromEntries(new FormData(el))
       if(!factor){
-        const result=await request('login',values)
+        if(setup&&values.newPassword!==values.confirm)throw Error('As duas palavras-passe devem ser iguais.')
+        const result=setup?await request('activate',{newPassword:values.newPassword}):await request('login',values)
+        if(result.setup){
+          setup=true
+          el.innerHTML='<h2>Primeiro acesso</h2><p>Escolhe uma palavra-passe exclusiva com pelo menos 14 caracteres.</p><label>Nova palavra-passe<input name="newPassword" type="password" minlength="14" maxlength="72" autocomplete="new-password" required></label><label>Confirmar palavra-passe<input name="confirm" type="password" autocomplete="new-password" required></label><p class="error"></p><button class="primary">Definir palavra-passe</button>'
+          $('input',el).focus()
+          return
+        }
         factor=result.factor
         el.innerHTML='<h2>Verificação em dois passos</h2>'+(result.qr?'<p>Adiciona esta conta à tua aplicação de autenticação.</p><img class="qr" alt="Código de ativação" src="'+esc(result.qr)+'">':'')+'<label>Código da aplicação<input required name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></label><p class="error"></p><button class="primary">Entrar</button>'+btn('restart','Voltar')
         on('restart',()=>login(renew))

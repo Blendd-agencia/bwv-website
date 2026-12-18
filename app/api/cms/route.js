@@ -22,6 +22,19 @@ async function login({email,password}){
  if(!token||!await rpc('role',token))throw denied()
  const factor=user.factors?.find(f=>f.factor_type==='totp'&&f.status==='verified')
  if(factor)return response({factor:factor.id},200,token)
+ if(temporary.test(password))return response({setup:true},200,token)
+ return enroll(user,token)
+}
+const temporary=/^BWV-[A-Za-z0-9_-]{32}$/
+async function activate(token,{newPassword}){
+ if(!await rpc('role',token))throw denied()
+ if(typeof newPassword!=='string'||newPassword.length<14||Buffer.byteLength(newPassword)>72||temporary.test(newPassword))throw new Problem(400,'Usa entre 14 e 72 caracteres, sem ultrapassar 72 bytes.')
+ const account=await remote('/auth/v1/user',token)
+ if(account.factors?.some(f=>f.status==='verified'))throw denied()
+ const user=await remote('/auth/v1/user',token,{password:newPassword},{method:'PUT'})
+ return enroll(user,token)
+}
+async function enroll(user,token){
  for(const f of user.factors||[]){
    if(f.status==='unverified'&&f.factor_type==='totp')await remote('/auth/v1/factors/'+f.id,token,undefined,{method:'DELETE'})
  }
@@ -71,6 +84,7 @@ export async function POST(req){
    return response({ok:true},200,'')
   }
   if(!token)throw denied()
+  if(action==='activate')return await activate(token,body)
   if(action==='verify')return await verify(token,body)
   const {records,role}=await rpc('workspace',token)
   const state=Object.fromEntries(Object.entries(records).map(([k,v])=>[k,v.data]))

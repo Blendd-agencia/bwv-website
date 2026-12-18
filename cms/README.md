@@ -8,7 +8,7 @@ O histórico guarda até 30 versões anteriores por página ou lista. Repor abre
 
 1. Num projeto Supabase dedicado, aplicar cms/schema.sql como proprietário. Manter bwv fora dos schemas expostos pela API. Desativar a inscrição pública, ativar TOTP e configurar limites de autenticação. Confirmar a política de cópias de segurança e testar o restauro.
 2. Criar uma conta individual por utilizador no Supabase Auth com credenciais exclusivas entregues por canal seguro. Verificar a identidade e o UUID antes de atribuir a função no SQL Editor. Reservar admin para quem controla a visibilidade de News & Reports. Usar editor para os restantes.
-3. Definir BWV_SUPABASE_URL e BWV_SUPABASE_PUBLISHABLE_KEY na Vercel, sem chave de serviço. Voltar a compilar. Isolar bases de teste e produção. Sem ambas as variáveis o site permanece estático e a edição fica bloqueada.
+3. Na Vercel, a produção usa o URL e chave publicável de cms/project.cjs. Para outros ambientes definir BWV_SUPABASE_URL e BWV_SUPABASE_PUBLISHABLE_KEY de um projeto de testes e recompilar. Sem configuração, a edição fica bloqueada fora de produção.
 4. No primeiro acesso associar a aplicação autenticadora e confirmar o código. Testar sessão anónima, editor, administrador, recuperação de versão, publicação e carregamento de imagem no ambiente de destino. Revogar a associação antes de recuperar um fator perdido e confirmar a identidade fora da aplicação.
 5. Validar o formulário de contacto, links provisórios, conteúdos legais, destaques e testemunhos antes de abrir ao público. A Factorial gere vagas e o YouTube gere a playlist.
 

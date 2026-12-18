@@ -1,4 +1,4 @@
-const active=Boolean(process.env.BWV_SUPABASE_URL&&process.env.BWV_SUPABASE_PUBLISHABLE_KEY)
+const {enabled:active}=require('./cms/project.cjs')
 const pages=['homepage','about-us','services','media','join-us','find-us','terms-and-conditions','privacy-policy','cookie-policy','news-reports','youth-irs-2025']
 module.exports={
   outputFileTracingIncludes:{'/api/site/*':['./public/*.html'],'/api/cms':['./public/*.html']},
